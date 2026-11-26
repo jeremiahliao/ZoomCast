@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { Button } from "../components/Button";
 import { PageLayout } from "../components/PageLayout";
 
@@ -6,10 +7,10 @@ const mockTableEntries = [
 ];
 
 export function Home() {
+    const navigate = useNavigate();
+    
     const handleNewUpload = () => {
-        //TODO
-        console.log("New Upload");
-        
+        navigate('/step-one')
     }
 
 
