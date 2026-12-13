@@ -1,5 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { registerAuthHandlers } from './main/modules/auth';
+import { registerUploadHandlers } from './main/modules/upload';
 
 // Load .env before anything reads process.env
 process.loadEnvFile();
@@ -17,6 +18,7 @@ const createWindow = (): void => {
   const mainWindow = new BrowserWindow({
     height: 600,
     width: 800,
+    ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset' as const } : {}),
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
     },
@@ -24,14 +26,12 @@ const createWindow = (): void => {
 
   // and load the index.html of the app.
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
-
-  // Open the DevTools.
-  mainWindow.webContents.openDevTools();
 }
 
 app.whenReady().then(() => {
   // Register feature modules
   registerAuthHandlers(app, ipcMain);
+  registerUploadHandlers(app, ipcMain);
 
   createWindow();
 

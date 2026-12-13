@@ -5,8 +5,15 @@ interface User {
   email: string;
 }
 
-// Electron preload bridge exposed via contextBridge.exposeInMainWorld
+interface UploadFileSelection {
+  filePaths: string[];
+  previewUrl?: string;
+}
+
 interface Window {
+  uploads: {
+    pickFile: (extensions: string[]) => Promise<UploadFileSelection | null>;
+  };
   auth: {
     signIn: () => Promise<User | null>;
     restoreSession: () => Promise<User | null>;

@@ -13,3 +13,7 @@ contextBridge.exposeInMainWorld('auth', {
   restoreSession: () => ipcRenderer.invoke('auth:restoreSession'),
   signOut: () => ipcRenderer.invoke('auth:signOut'),
 })
+
+contextBridge.exposeInMainWorld('uploads', {
+  pickFile: (extensions: string[]) => ipcRenderer.invoke('uploads:pickFile', extensions),
+})
