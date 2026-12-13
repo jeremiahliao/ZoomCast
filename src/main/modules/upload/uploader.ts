@@ -12,7 +12,7 @@ export async function pickFile(extensions: string[]): Promise<UploadFileSelectio
   const extension = extname(filePaths[0]).toLowerCase();
   if (['.jpg', '.jpeg', '.png'].includes(extension)) {
     const bytes = await readFile(filePaths[0]);
-    const mime = extension === 'png' ? 'image/png' : 'image/jpeg';
+    const mime = extension === '.png' ? 'image/png' : 'image/jpeg';
     return { filePaths, previewUrl: `data:${mime};base64,${bytes.toString('base64')}` };
   }
   return { filePaths };

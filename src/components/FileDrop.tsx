@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { AudioLines } from 'lucide-react';
 import { Button } from './Button';
 
 interface FileDropProps {
@@ -17,6 +18,8 @@ export function FileDrop({
 }: FileDropProps) {
   const [error, setError] = useState('');
   const [picking, setPicking] = useState(false);
+
+  const filename = file?.split(/[\\/]/).pop();
 
   async function browse() {
     setError('');
@@ -40,10 +43,12 @@ export function FileDrop({
 
   return (
     <div>
-      <div className={`file-drop ${kind}`}>
-        <span className="drop-icon" aria-hidden="true">{icon}</span>
-        <span className="drop-prompt">{file ?? prompt}</span>
-        {!file && <span className="drop-hint">{hint}</span>}
+      <div className={`file-drop ${kind}`} data-selected={Boolean(file)}>
+        <span className="drop-icon" aria-hidden="true">{file && kind === 'audio' ? <AudioLines size={20} /> : icon}</span>
+        <div className="drop-details">
+          <div className="drop-prompt" title={filename}>{filename ?? prompt}</div>
+          <div className="drop-hint">{file ? 'Selected' : hint}</div>
+        </div>
         <Button className="file-drop-trigger" aria-label={ariaLabel} onClick={browse} disabled={picking}>
           {file ? 'Change file' : 'Browse files'}
         </Button>
